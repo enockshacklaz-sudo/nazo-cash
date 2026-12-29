@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazo Cash - Loans in Uganda</title>
+<style>
+body{font-family:Arial;margin:0;background:#fff}
+header{background:orange;color:#fff;text-align:center;padding:30px}
+section{padding:20px;text-align:center;max-width:500px;margin:auto}
+.amount{background:green;color:#fff;padding:14px;margin:8px 0;border-radius:8px;font-weight:bold;width:100%;border:none;font-size:17px}
+.main{background:orange;color:#fff;border:none;padding:15px 30px;border-radius:8px;font-size:18px;width:100%}
+input,select{width:100%;padding:13px;margin:8px 0;box-sizing:border-box;font-size:16px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Nazo Cash</h1>
+<p>Fast loans anywhere in Uganda</p>
+<p>MTN Mobile Money | Airtel Money</p>
+</header>
+<section id="home">
+<p>Small loans: 2 months | Big loans: 9 months</p>
+<p>Example: Borrow UGX 100,000, interest UGX 5,000</p>
+<button class="main" onclick="show('loans')">Apply Now</button>
+</section>
+<section id="loans" class="hidden">
+<h2>Choose Loan Amount</h2>
+<div id="amounts"></div>
+</section>
+<section id="details" class="hidden">
+<h2>Your Details</h2>
+<p id="chosen"></p>
+<input id="name" placeholder="Full names">
+<input id="nin" placeholder="National ID number">
+<input id="phone" placeholder="Phone number">
+<button class="main" onclick="toPayment()">Apply Now</button>
+</section>
+<section id="payment" class="hidden">
+<h2>Pay Application Fee</h2>
+<p id="feeText"></p>
+<select id="network">
+<option>MTN Mobile Money</option>
+<option>Airtel Money</option>
+</select>
+<input id="payPhone" placeholder="Number to pay Ada">
+<button class="main" onclick="finish()">Pay Ada</button>
+</section>
+<section id="done" class="hidden">
+<h2>Application Received</h2>
+<p id="summary"></p>
+</section>
+<script>
+const RIBA_KWA_100K = 5000;
+const loans=[[100000,5000],[150000,5000],[200000,5000],[250000,10000],[300000,10000],[350000,10000],[450000,15000],[1000000,25000],[2000000,40000],[3000000,50000]];
+let selected=0,fee=0;
+loans.forEach(([amount,ada])=>{
+let b=document.createElement('button');
+b.className='amount';
+b.textContent='UGX '+amount.toLocaleString();
+b.onclick=()=>{
+selected=amount;fee=ada;
+let riba=amount/100000*RIBA_KWA_100K;
+chosen.textContent='Loan: UGX '+amount.toLocaleString()+' | Interest: UGX '+riba.toLocaleString()+' | Total: UGX '+(amount+riba).toLocaleString();
+show('details');
+};
+amounts.appendChild(b);
+});
+function show(id){
+['home','loans','details','payment','done'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function toPayment(){
+if(!name.value||!nin.value||!phone.value)return alert('Fill all details');
+feeText.textContent='Ada: UGX '+fee.toLocaleString();
+payPhone.value=phone.value;
+show('payment');
+}
+function finish(){
+if(!payPhone.value)return alert('Enter payment number');
+summary.textContent=name.value+', loan UGX '+selected.toLocaleString()+', Ada UGX '+fee.toLocaleString()+' via '+network.value;
+show('done');
+}
+</script>
+</body>
+</html>
