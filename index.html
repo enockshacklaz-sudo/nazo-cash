@@ -2,73 +2,108 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nazo Cash - Loans in Uganda</title>
+<title>NazoCash - Loans in Uganda</title>
 <style>
-body{font-family:Arial;margin:0;background:#fff}
-header{background:orange;color:#fff;text-align:center;padding:30px}
-section{padding:20px;text-align:center;max-width:500px;margin:auto}
-.amount{background:green;color:#fff;padding:14px;margin:8px 0;border-radius:8px;font-weight:bold;width:100%;border:none;font-size:17px}
-.main{background:orange;color:#fff;border:none;padding:15px 30px;border-radius:8px;font-size:18px;width:100%}
-input,select{width:100%;padding:13px;margin:8px 0;box-sizing:border-box;font-size:16px}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f4f6f5;padding-bottom:85px}
+header{background:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;box-shadow:0 1px 6px #ddd}
+.logo{background:#087f3f;color:#fff;font-size:28px;font-weight:bold;width:44px;height:44px;border-radius:10px;text-align:center;line-height:44px}
+.brand{font-size:24px;font-weight:bold}.brand span{color:#f59e0b}
+.pill{margin-left:auto;background:#fff3d6;color:#b45309;padding:6px 10px;border-radius:20px;font-weight:bold;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:14px}
+.hero div{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;font-size:13px;box-shadow:0 2px 8px #e5e7eb}
+main{padding:4px 14px}
+.title{display:flex;justify-content:space-between;align-items:center}
+.title h2{font-size:21px}.title small{color:#666}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #e5e7eb;position:relative}
+.label{color:#888;font-size:11px;letter-spacing:1px}
+.badge{position:absolute;right:10px;top:12px;background:#fff3d6;color:#b45309;font-size:11px;padding:3px 7px;border-radius:12px;font-weight:bold}
+.amount{font-size:20px;font-weight:bold;margin:7px 0}
+.monthly{font-weight:bold;font-size:14px}
+.fee{color:#777;font-size:13px;margin:5px 0 12px}
+button{width:100%;background:#087f3f;color:#fff;border:none;padding:12px;border-radius:10px;font-size:16px;font-weight:bold}
+section{padding:16px;max-width:520px;margin:auto}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;background:#fff}
 .hidden{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;text-align:center;padding:10px 4px;box-shadow:0 -2px 10px #ddd;font-size:13px}
+nav b{color:#087f3f}
 </style>
 </head>
 <body>
 <header>
-<h1>Nazo Cash</h1>
-<p>Fast loans anywhere in Uganda</p>
-<p>MTN Mobile Money | Airtel Money</p>
+<div class="logo">N</div>
+<div class="brand">Nazo<span>Cash</span></div>
+<div class="pill">UGX</div>
 </header>
-<section id="home">
-<p>Small loans: 2 months | Big loans: 9 months</p>
-<p>Example: Borrow UGX 100,000, interest UGX 5,000</p>
-<button class="main" onclick="show('loans')">Apply Now</button>
-</section>
-<section id="loans" class="hidden">
-<h2>Choose Loan Amount</h2>
-<div id="amounts"></div>
-</section>
+
+<div id="home">
+<div class="hero">
+<div><b>100K - 3M UGX</b><br>Loan amounts</div>
+<div><b>Online Form</b><br>Apply in minutes</div>
+<div><b>MTN & Airtel</b><br>Mobile Money</div>
+</div>
+<main>
+<div class="title"><h2>Choose your loan</h2><small>Chagua mkopo</small></div>
+<div class="grid" id="amounts"></div>
+</main>
+</div>
+
 <section id="details" class="hidden">
 <h2>Your Details</h2>
 <p id="chosen"></p>
 <input id="name" placeholder="Full names">
 <input id="nin" placeholder="National ID number">
 <input id="phone" placeholder="Phone number">
-<button class="main" onclick="toPayment()">Apply Now</button>
+<button onclick="toPayment()">Apply Now</button>
 </section>
+
 <section id="payment" class="hidden">
 <h2>Pay Application Fee</h2>
 <p id="feeText"></p>
-<select id="network">
-<option>MTN Mobile Money</option>
-<option>Airtel Money</option>
-</select>
+<select id="network"><option>MTN Mobile Money</option><option>Airtel Money</option></select>
 <input id="payPhone" placeholder="Number to pay Ada">
-<button class="main" onclick="finish()">Pay Ada</button>
+<button onclick="finish()">Pay Ada</button>
 </section>
+
 <section id="done" class="hidden">
 <h2>Application Received</h2>
 <p id="summary"></p>
 </section>
+
+<nav>
+<div><b>⌂</b><br>Nyumbani</div>
+<div>▦<br>Mikopo</div>
+<div>✎<br>Omba</div>
+<div>▤<br>Mikopo yangu</div>
+</nav>
+
 <script>
-const RIBA_KWA_100K = 5000;
+const RIBA_KWA_100K=5000;
 const loans=[[100000,5000],[150000,5000],[200000,5000],[250000,10000],[300000,10000],[350000,10000],[450000,15000],[1000000,25000],[2000000,40000],[3000000,50000]];
 let selected=0,fee=0;
-loans.forEach(([amount,ada])=>{
-let b=document.createElement('button');
-b.className='amount';
-b.textContent='UGX '+amount.toLocaleString();
-b.onclick=()=>{
-selected=amount;fee=ada;
+loans.forEach(([amount,ada],i)=>{
 let riba=amount/100000*RIBA_KWA_100K;
-chosen.textContent='Loan: UGX '+amount.toLocaleString()+' | Interest: UGX '+riba.toLocaleString()+' | Total: UGX '+(amount+riba).toLocaleString();
+let months=amount>=1000000?9:2;
+let monthly=Math.round((amount+riba)/months);
+let card=document.createElement('div');
+card.className='card';
+card.innerHTML=`<div class="label">MKOPO</div>${i%3==0?'<div class="badge">Maarufu</div>':''}
+<div class="amount">UGX ${amount.toLocaleString()}</div>
+<div class="monthly">UGX ${monthly.toLocaleString()} / mwezi</div>
+<div class="fee">Ada ya ombi UGX ${ada.toLocaleString()}<br>Miezi ${months}</div>
+<button>Omba &nbsp; ›</button>`;
+card.querySelector('button').onclick=()=>{
+selected=amount;fee=ada;
+chosen.textContent='Loan: UGX '+amount.toLocaleString()+' | Interest: UGX '+riba.toLocaleString()+' | Total: UGX '+(amount+riba).toLocaleString()+' | Miezi '+months;
 show('details');
 };
-amounts.appendChild(b);
+amounts.appendChild(card);
 });
 function show(id){
-['home','loans','details','payment','done'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+['home','details','payment','done'].forEach(x=>document.getElementById(x).classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
 }
 function toPayment(){
 if(!name.value||!nin.value||!phone.value)return alert('Fill all details');
