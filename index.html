@@ -44,7 +44,7 @@ nav b{color:#087f3f}
 <div><b>MTN & Airtel</b><br>Mobile Money</div>
 </div>
 <main>
-<div class="title"><h2>Choose your loan</h2><small>Chagua mkopo</small></div>
+<div class="title"><h2>Choose your loan</h2><small>Select amount</small></div>
 <div class="grid" id="amounts"></div>
 </main>
 </div>
@@ -62,8 +62,8 @@ nav b{color:#087f3f}
 <h2>Pay Application Fee</h2>
 <p id="feeText"></p>
 <select id="network"><option>MTN Mobile Money</option><option>Airtel Money</option></select>
-<input id="payPhone" placeholder="Number to pay Ada">
-<button onclick="finish()">Pay Ada</button>
+<input id="payPhone" placeholder="Number to pay the fee">
+<button onclick="finish()">Pay Fee</button>
 </section>
 
 <section id="done" class="hidden">
@@ -72,30 +72,40 @@ nav b{color:#087f3f}
 </section>
 
 <nav>
-<div><b>⌂</b><br>Nyumbani</div>
-<div>▦<br>Mikopo</div>
-<div>✎<br>Omba</div>
-<div>▤<br>Mikopo yangu</div>
+<div><b>⌂</b><br>Home</div>
+<div>▦<br>Loans</div>
+<div>✎<br>Apply</div>
+<div>▤<br>My Loans</div>
 </nav>
 
 <script>
-const RIBA_KWA_100K=5000;
-const loans=[[100000,5000],[150000,5000],[200000,5000],[250000,10000],[300000,10000],[350000,10000],[450000,15000],[1000000,25000],[2000000,40000],[3000000,50000]];
+// amount, application fee, interest, monthly payment
+const loans=[
+[100000,5000,3000,10000],
+[150000,9000,4500,10000],
+[200000,13000,6000,10000],
+[250000,17000,7500,10000],
+[300000,21000,9000,15000],
+[350000,25000,10500,15000],
+[450000,29000,12000,15000],
+[1000000,33000,13500,20000],
+[2000000,37000,15000,20000],
+[3000000,41000,16500,20000]
+];
 let selected=0,fee=0;
-loans.forEach(([amount,ada],i)=>{
-let riba=amount/100000*RIBA_KWA_100K;
-let months=amount>=1000000?9:2;
-let monthly=Math.round((amount+riba)/months);
+loans.forEach(([amount,applicationFee,interest,monthly],i)=>{
+let total=amount+interest;
+let months=Math.ceil(total/monthly);
 let card=document.createElement('div');
 card.className='card';
-card.innerHTML=`<div class="label">MKOPO</div>${i%3==0?'<div class="badge">Maarufu</div>':''}
+card.innerHTML=`<div class="label">LOAN</div>${i%3==0?'<div class="badge">Popular</div>':''}
 <div class="amount">UGX ${amount.toLocaleString()}</div>
-<div class="monthly">UGX ${monthly.toLocaleString()} / mwezi</div>
-<div class="fee">Ada ya ombi UGX ${ada.toLocaleString()}<br>Miezi ${months}</div>
-<button>Omba &nbsp; ›</button>`;
+<div class="monthly">UGX ${monthly.toLocaleString()} / month</div>
+<div class="fee">Application fee UGX ${applicationFee.toLocaleString()}<br>Interest UGX ${interest.toLocaleString()}<br>${months} months</div>
+<button>Apply &nbsp; ›</button>`;
 card.querySelector('button').onclick=()=>{
-selected=amount;fee=ada;
-chosen.textContent='Loan: UGX '+amount.toLocaleString()+' | Interest: UGX '+riba.toLocaleString()+' | Total: UGX '+(amount+riba).toLocaleString()+' | Miezi '+months;
+selected=amount;fee=applicationFee;
+chosen.textContent='Loan: UGX '+amount.toLocaleString()+' | Interest: UGX '+interest.toLocaleString()+' | Total: UGX '+total.toLocaleString()+' | UGX '+monthly.toLocaleString()+' per month for '+months+' months';
 show('details');
 };
 amounts.appendChild(card);
@@ -106,14 +116,14 @@ document.getElementById(id).classList.remove('hidden');
 window.scrollTo(0,0);
 }
 function toPayment(){
-if(!name.value||!nin.value||!phone.value)return alert('Fill all details');
-feeText.textContent='Ada: UGX '+fee.toLocaleString();
+if(!name.value||!nin.value||!phone.value)return alert('Please fill in all details');
+feeText.textContent='Application fee: UGX '+fee.toLocaleString();
 payPhone.value=phone.value;
 show('payment');
 }
 function finish(){
 if(!payPhone.value)return alert('Enter payment number');
-summary.textContent=name.value+', loan UGX '+selected.toLocaleString()+', Ada UGX '+fee.toLocaleString()+' via '+network.value;
+summary.textContent=name.value+', loan UGX '+selected.toLocaleString()+', application fee UGX '+fee.toLocaleString()+' via '+network.value;
 show('done');
 }
 </script>
